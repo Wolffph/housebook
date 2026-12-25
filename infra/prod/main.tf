@@ -16,9 +16,9 @@ locals {
   mcp_resource_url = "https://${local.mcp_domain}/mcp"
 
   # Fixed strings: the login trigger needs the scopes before the user pool knows about it.
-  # German names in scopes, groups and paths are kept: renaming them would replace live resources.
-  scope_read     = "haushalt/read"
-  scope_write    = "haushalt/write"
+  # German names in groups and paths are kept: renaming them would replace live resources.
+  scope_read     = "housebook/read"
+  scope_write    = "housebook/write"
   scope_mcp_read = "${local.mcp_resource_url}/read"
 
   # Additional people, each with their own backend at api-<name>.<app_domain>. The names are not secret, the
@@ -238,8 +238,8 @@ resource "aws_ssm_parameter" "person" {
     app_url       = "https://${local.app_domain}"
     api_domain    = "api-${each.key}.${local.app_domain}"
     zone_id       = data.aws_route53_zone.main.zone_id
-    scope_read    = "haushalt-t-${each.key}/read"
-    scope_write   = "haushalt-t-${each.key}/write"
+    scope_read    = "housebook-t-${each.key}/read"
+    scope_write   = "housebook-t-${each.key}/write"
     model_id      = var.bedrock_model_id
     bank_sync     = var.bank_sync_enabled
     backup_region = var.backup_copy_region

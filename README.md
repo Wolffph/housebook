@@ -1,24 +1,28 @@
-# Haushaltsbuch
+<img src="docs/logo.svg" width="72" alt="">
+
+# Housebook
 
 ![Version](https://img.shields.io/badge/version-4.0.0-4057C2)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-AWS-7B42BC?logo=terraform&logoColor=white)
 ![Frontend](https://img.shields.io/badge/frontend-vanilla%20JS%2C%20no%20build-1D2145)
+[![License](https://img.shields.io/badge/license-MIT-3D6523)](LICENSE)
 
 A personal finance app for the iPhone that answers the question a bank app does not: **can I afford it, and from when?**
 
 It fetches transactions from the bank twice a day, sorts them, and works out the balance for every day of the coming
-years. From that it knows how much money is free without ever dropping below your reserve. The name is German for
-“household budget book”.
+years. From that it knows how much money is free without ever dropping below your reserve.
 
-This repository is a fixed snapshot of version 4.0.0. The live app is deployed from a private repository.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screens-dark.png">
-  <img src="docs/screens-light.png" alt="Four screens with invented data: account forecast, afford check, monthly budget and wealth">
-</picture>
-
-_All names and amounts in the screenshots are invented._
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/afford-dark.png">
+    <img src="docs/screens/afford-light.png" width="48%" alt="Afford check: a sofa for 3,500 euros works from 28 March">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/account-dark.png">
+    <img src="docs/screens/account-light.png" width="48%" alt="Account: balance today and forecast for the next five weeks">
+  </picture>
+</p>
 
 ## What it does
 
@@ -29,6 +33,30 @@ _All names and amounts in the screenshots are invented._
 - **Offline first:** opens instantly with the last snapshot; changes made offline are sent later and merged.
 - **Several people** share one address, each with their own database, encryption key and bank access.
 - **AI, read only:** a monthly review and a connector for Claude, both without write access and without notes.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/month-dark.png">
+    <img src="docs/screens/month-light.png" width="48%" alt="Month: what is left per category">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/flow-dark.png">
+    <img src="docs/screens/flow-light.png" width="48%" alt="Cash flow: contracts, loans, saving, everyday spending and what is left over">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/wealth-dark.png">
+    <img src="docs/screens/wealth-light.png" width="48%" alt="Wealth: account, savings and loans over two years">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/contracts-dark.png">
+    <img src="docs/screens/contracts-light.png" width="48%" alt="Contracts: a calendar with the fixed costs of the month">
+  </picture>
+</p>
+
+_All names and amounts in the pictures are invented._
 
 ## How it is built
 
@@ -84,3 +112,9 @@ scripts/    build, demo data, architecture diagram, screenshots, restore
 - [Operations](docs/operations.md): bank sync, people, backups, deployment, costs, limits
 - [Decisions](docs/decisions.md): what was decided and why
 - [Changelog](CHANGELOG.md): also shown in the app under “What’s new”
+
+## Status and license
+
+This is version 4.0.0, published as a finished snapshot. The app is in daily use and deployed from a private repository.
+
+[MIT](LICENSE). The font Geist (SIL OFL) and the Phosphor icons (MIT) keep their own [licenses](frontend/fonts).

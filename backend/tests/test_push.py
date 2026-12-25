@@ -50,7 +50,7 @@ def test_vapid_token_is_signed_for_the_push_service():
     tok = header.split("t=")[1].split(",")[0]
     key = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), push.unb64u(pub))
     claims = jwt.decode(tok, key, algorithms=["ES256"], audience="https://web.push.apple.com")
-    assert claims["sub"] == "https://haushalt.example.de" and header.endswith("k=" + pub)
+    assert claims["sub"] == "https://housebook.example.de" and header.endswith("k=" + pub)
 
 
 def test_only_the_browsers_push_services():

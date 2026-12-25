@@ -38,7 +38,7 @@ def private_values(tfvars, backend_hcl):
     names = [v for v in found if re.fullmatch(r"[a-z][a-z0-9]{1,15}", v)]
     zone = settings.get("zone_name")
     if zone:
-        app = f"{settings.get('app_subdomain', 'haushalt')}.{zone}"
+        app = f"{settings.get('app_subdomain', 'housebook')}.{zone}"
         hosts = [app, f"auth.{app}", f"api.{app}", f"mcp.{app}"] + [f"api-{n}.{app}" for n in names]
         found += hosts + [f"https://{h}" for h in hosts]
     found += parse(backend_hcl)[0]

@@ -1,6 +1,7 @@
 {
-  "name": "haushaltsbuch",
+  "name": "housebook",
   "private": true,
+  "license": "MIT",
   "description": "Development tooling only: the app itself ships without a build step or dependencies.",
   "type": "module",
   "engines": {

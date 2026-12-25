@@ -233,7 +233,7 @@ def handler(event, context):
                 push.send(
                     sub,
                     "Notifications are on",
-                    "This is what a notification from Haushaltsbuch looks like.",
+                    "This is what a notification from Housebook looks like.",
                     tag="test",
                 ),
             )

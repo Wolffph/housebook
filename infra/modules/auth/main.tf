@@ -49,7 +49,7 @@ resource "aws_cognito_user_pool" "main" {
 }
 
 resource "aws_cognito_resource_server" "api" {
-  identifier   = "haushalt"
+  identifier   = "housebook"
   name         = "${var.name}-api"
   user_pool_id = aws_cognito_user_pool.main.id
 

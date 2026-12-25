@@ -9,7 +9,7 @@ from conftest import event, load
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-SECRET = "haushaltsbuch-test/enablebanking"
+SECRET = "housebook-test/enablebanking"
 APP_ID = "aaaaaaaa-bbbb-cccc"
 
 
@@ -68,7 +68,7 @@ def test_consent_flow_end_to_end(linking):
     r = post(h, "POST /bank/start", {"bank": "Testbank", "country": "DE"})
     assert json.loads(r["body"])["url"] == "https://bank.example/auth"
     state = next(b for m, p, b in calls if p == "/auth")["state"]
-    assert calls[-1][2]["redirect_url"] == "https://haushalt.example.de/"
+    assert calls[-1][2]["redirect_url"] == "https://housebook.example.de/"
     assert secret_value()["pending"]["state"] != state  # the secret only holds the hash
 
     assert post(h, "POST /bank/finish", {"code": "c", "state": "wrong"})["statusCode"] == 409

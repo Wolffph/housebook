@@ -1,6 +1,6 @@
 # Copy to backend.hcl and fill in the bucket from infra/bootstrap:
 #   terraform -chdir=infra/bootstrap output -raw backend_hcl > infra/prod/backend.hcl
-bucket       = "haushaltsbuch-tfstate-123456789012"
+bucket       = "housebook-tfstate-123456789012"
 key          = "prod/terraform.tfstate"
 region       = "eu-central-1"
 encrypt      = true

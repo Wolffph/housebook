@@ -116,6 +116,6 @@ def test_month_closes_itself_when_nothing_is_open(aws, monkeypatch):
 
 
 def test_skips_without_a_linked_bank(aws):
-    boto3.client("secretsmanager").create_secret(Name="haushaltsbuch-test/enablebanking")
+    boto3.client("secretsmanager").create_secret(Name="housebook-test/enablebanking")
     h = load("bank_sync")
     assert h.handler({}, None)["skipped"]

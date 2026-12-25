@@ -30,7 +30,7 @@ make ci-setup
 Both files in step 1 and 2 are ignored by git. If the AWS account already has a GitHub OIDC provider, set
 `create_github_oidc_provider = false`.
 
-Cognito then sends a one-time password. Open `https://haushalt.<domain>`, sign in and choose your own password. On the
+Cognito then sends a one-time password. Open `https://housebook.<domain>`, sign in and choose your own password. On the
 iPhone: Safari → Share → “Add to Home Screen”. A short wizard asks for income, fixed costs, categories and pots.
 
 AWS also sends a mail to confirm the address for backup alerts. Without the confirmation, no alert arrives.

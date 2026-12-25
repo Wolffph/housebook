@@ -7,7 +7,7 @@ export const DeviceStore = (() => {
   /** The database, or null if there is none within three seconds */
   const database = new Promise(ok => {
     try {
-      const request = indexedDB.open('haushaltsbuch', 1);
+      const request = indexedDB.open('housebook', 1);
       const timeout = setTimeout(() => ok(null), 3000);
       request.onupgradeneeded = () => request.result.createObjectStore('kv');
       request.onsuccess = () => {

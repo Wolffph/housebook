@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "shared"))
 from ledger import stored  # noqa: E402
 
 SUB = "11111111-2222-3333-4444-555555555555"
-TABLE = "haushaltsbuch-test"
+TABLE = "housebook-test"
 
 os.environ.update(
     {
@@ -25,10 +25,10 @@ os.environ.update(
         "PSEUDONYM_KEY": "test-key",
         "RESOURCE_URL": "https://mcp.example.de/mcp",
         "AUTH_DOMAIN": "auth.example.de",
-        "SCOPE_READ": "haushalt/read",
+        "SCOPE_READ": "housebook/read",
         "OWNER_SUB": SUB,
-        "SECRET_ARN": "haushaltsbuch-test/enablebanking",
-        "APP_URL": "https://haushalt.example.de",
+        "SECRET_ARN": "housebook-test/enablebanking",
+        "APP_URL": "https://housebook.example.de",
     }
 )
 

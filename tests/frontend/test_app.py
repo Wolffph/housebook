@@ -289,7 +289,7 @@ def test_start_screen_with_stairs(browser, site, width):
     page.goto(site["url"] + "/?demo")
     page.wait_for_selector("#unlock:not([disabled])")
     assert page.locator("#lock .stairs i").count() == 7
-    assert page.locator("#lock h1").inner_text() == "Haushaltsbuch"
+    assert page.locator("#lock h1").inner_text() == "Housebook"
     assert page.locator("#unlock").inner_text() == "Open preview" and page.locator("#unlock svg").count() == 1
     r = page.evaluate("""() => { const q = s => document.querySelector(s).getBoundingClientRect();
         document.getElementById('lockinfo').textContent = 'AB12CD34'.repeat(12);

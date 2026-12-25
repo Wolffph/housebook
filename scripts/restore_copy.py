@@ -2,8 +2,8 @@
 """Copies all entries from a restored table back into the app table.
 
 Emergency procedure (see docs/operations.md, Backups):
-  1. Restore a backup or point in time into a NEW table, e.g. haushaltsbuch-restore
-  2. python3 scripts/restore_copy.py --from haushaltsbuch-restore --to haushaltsbuch
+  1. Restore a backup or point in time into a NEW table, e.g. housebook-restore
+  2. python3 scripts/restore_copy.py --from housebook-restore --to housebook
   3. Check, then delete the restore table
 
 Existing entries with the same key are overwritten. Entries that only exist in the app table (e.g. transactions

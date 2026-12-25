@@ -33,7 +33,7 @@ def test_authorization_server_metadata():
         assert meta["code_challenge_methods_supported"] == ["S256"]
         assert meta["authorization_endpoint"] == "https://auth.example.de/oauth2/authorize"
         assert meta["token_endpoint"] == "https://auth.example.de/oauth2/token"
-        assert meta["scopes_supported"] == ["haushalt/read"]
+        assert meta["scopes_supported"] == ["housebook/read"]
 
 
 def test_initialize_and_list(aws):

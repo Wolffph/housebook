@@ -10,7 +10,7 @@ variable "person" {
 
 variable "project" {
   type    = string
-  default = "haushaltsbuch"
+  default = "housebook"
 }
 
 variable "region" {

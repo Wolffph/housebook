@@ -44,7 +44,7 @@ function downloadJson(data, filename) {
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
 function exportStructure() {
-  downloadJson(currentStructure(), `haushaltsbuch-struktur-${TODAY}.json`);
+  downloadJson(currentStructure(), `housebook-structure-${TODAY}.json`);
 }
 /** Files are in the stored format; very old ones still book contracts in the previous month */
 function decodeStructure(file) {
@@ -147,7 +147,7 @@ async function exportAll() {
       bal: state.bals,
       sync: state.sync,
     };
-  downloadJson(data, `haushaltsbuch-export-${TODAY}.json`);
+  downloadJson(data, `housebook-export-${TODAY}.json`);
   toast('Export with all data downloaded');
 }
 

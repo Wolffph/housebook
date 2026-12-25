@@ -124,7 +124,7 @@ text(1210, 856, "note", "Every part in AWS is created by Terraform.", "end")
 
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" \
 font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-<title>Haushaltsbuch: shared sign-in and address, one backend per person</title>
+<title>Housebook: shared sign-in and address, one backend per person</title>
 <defs>
 <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">\
 <path d="M0,0 L10,5 L0,10 z" fill="#61678a"/></marker>

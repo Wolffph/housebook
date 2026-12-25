@@ -1,4 +1,4 @@
-/* Haushaltsbuch. One column for all devices: built for the iPhone; on a computer the same column sits in the middle.
+/* Housebook. One column for all devices: built for the iPhone; on a computer the same column sits in the middle.
    Colours have four fixed meanings. Blue: your money (salary, balance line, free money; as text always --frei). Tones: one per
    category, the same everywhere (ton(id) in js/icons.js). Coral (--warn, --warn-r, --warn-h): only over budget or account below zero.
    Ink: text, selection, main button; --ink3 and --aus only for lines and areas, never for text.

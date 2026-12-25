@@ -376,11 +376,7 @@ export const Sync = (() => {
       return;
     }
     if (error.status === 403) {
-      showLockScreen(
-        'No Haushaltsbuch has been enabled for your account yet. Contact the operator.',
-        'Sign out',
-        signOut,
-      );
+      showLockScreen('Housebook has not been enabled for your account yet. Contact the operator.', 'Sign out', signOut);
       return;
     }
     if (error.status === 426) {

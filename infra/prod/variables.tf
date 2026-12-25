@@ -1,7 +1,7 @@
 variable "project" {
   description = "Prefix of all resource names"
   type        = string
-  default     = "haushaltsbuch"
+  default     = "housebook"
 }
 
 variable "region" {
@@ -17,7 +17,7 @@ variable "zone_name" {
 variable "app_subdomain" {
   description = "The app runs at <app_subdomain>.<zone_name>"
   type        = string
-  default     = "haushalt"
+  default     = "housebook"
 }
 
 variable "owner_email" {

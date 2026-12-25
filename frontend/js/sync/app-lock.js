@@ -34,8 +34,8 @@ async function enableLock() {
   try {
     const credential = await navigator.credentials.create({
       publicKey: {
-        rp: { name: 'Haushaltsbuch', id: location.hostname },
-        user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'Haushaltsbuch', displayName: 'App lock' },
+        rp: { name: 'Housebook', id: location.hostname },
+        user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'Housebook', displayName: 'App lock' },
         challenge: crypto.getRandomValues(new Uint8Array(32)),
         pubKeyCredParams: [
           { type: 'public-key', alg: -7 },
@@ -82,7 +82,7 @@ export function showAppLock(askNow) {
     el = document.createElement('div');
     el.id = 'applock';
     el.className = 'applock';
-    el.innerHTML = `<div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Haushaltsbuch</h1><p>Locked</p><button class="btn primary" data-act="unlockapp">${ico('face', 20, 2)}<span>Open with Face ID</span></button>`;
+    el.innerHTML = `<div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Housebook</h1><p>Locked</p><button class="btn primary" data-act="unlockapp">${ico('face', 20, 2)}<span>Open with Face ID</span></button>`;
     document.body.appendChild(el);
   }
   isLocked = true;

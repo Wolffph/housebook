@@ -216,7 +216,7 @@ self.addEventListener('push', e => {
     d = { body: e.data ? e.data.text() : '' };
   }
   e.waitUntil(
-    self.registration.showNotification(d.title || 'Haushaltsbuch', {
+    self.registration.showNotification(d.title || 'Housebook', {
       body: d.body || '',
       tag: d.tag || 'hb',
       icon: 'icons/icon-192.png',

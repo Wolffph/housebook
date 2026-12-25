@@ -3,7 +3,7 @@ zone_name   = "example.com"
 owner_email = "you@example.com"
 
 # optional
-# app_subdomain      = "haushalt"
+# app_subdomain      = "housebook"
 # monthly_budget_usd = 10
 # bank_sync_enabled  = true   # false turns the bank sync off
 # bedrock_model_id   = "qwen.qwen3-235b-a22b-2507-v1:0"

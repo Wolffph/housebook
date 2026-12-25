@@ -6,9 +6,9 @@ import pytest
 from conftest import load
 
 MCP_SCOPE = "https://mcp.example.de/mcp/read"
-BASE_SCOPES = f"haushalt/read haushalt/write {MCP_SCOPE}"
-USER2_API = "https://api-user2.haushalt.example.de"
-TEST_PERSON = {"name": "test", "api": "https://api-test.haushalt.example.de"}
+BASE_SCOPES = f"housebook/read housebook/write {MCP_SCOPE}"
+USER2_API = "https://api-user2.housebook.example.de"
+TEST_PERSON = {"name": "test", "api": "https://api-test.housebook.example.de"}
 
 
 @pytest.fixture(autouse=True)
@@ -27,7 +27,7 @@ def overrides(ev):
 
 
 def app_login(groups):
-    return overrides(request(groups, "openid", "haushalt/read", "haushalt/write"))
+    return overrides(request(groups, "openid", "housebook/read", "housebook/write"))
 
 
 def test_main_account_token_unchanged():
@@ -36,21 +36,21 @@ def test_main_account_token_unchanged():
 
 def test_tenant_token_only_opens_own_backend():
     d = app_login(["t-user2"])["accessTokenGeneration"]
-    assert d["scopesToAdd"] == ["haushalt-t-user2/read", "haushalt-t-user2/write"]
-    assert "haushalt/read" in d["scopesToSuppress"] and MCP_SCOPE in d["scopesToSuppress"]
+    assert d["scopesToAdd"] == ["housebook-t-user2/read", "housebook-t-user2/write"]
+    assert "housebook/read" in d["scopesToSuppress"] and MCP_SCOPE in d["scopesToSuppress"]
     assert d["claimsToAddOrOverride"]["hb_api"] == USER2_API
 
 
 @pytest.mark.parametrize("groups", [[], ["t-unknown"], ["haupt", "t-user2"], ["t-user2", "t-user3"]])
 def test_unclear_groups_open_nothing(groups):
     d = app_login(groups)["accessTokenGeneration"]
-    assert d["scopesToAdd"] == [] and "haushalt/write" in d["scopesToSuppress"] and "claimsToAddOrOverride" not in d
+    assert d["scopesToAdd"] == [] and "housebook/write" in d["scopesToSuppress"] and "claimsToAddOrOverride" not in d
 
 
 def test_main_account_gets_test_person(monkeypatch):
     monkeypatch.setenv("TEST", json.dumps(TEST_PERSON))
     d = app_login(["haupt"])["accessTokenGeneration"]
-    assert d["scopesToAdd"] == ["haushalt-t-test/read", "haushalt-t-test/write"] and "scopesToSuppress" not in d
+    assert d["scopesToAdd"] == ["housebook-t-test/read", "housebook-t-test/write"] and "scopesToSuppress" not in d
     assert d["claimsToAddOrOverride"] == {"hb_test": "test", "hb_test_api": TEST_PERSON["api"]}
 
 
@@ -62,7 +62,7 @@ def test_test_person_off(monkeypatch):
 def test_test_person_is_not_for_other_people(monkeypatch):
     monkeypatch.setenv("TEST", json.dumps(TEST_PERSON))
     d = app_login(["t-user2"])["accessTokenGeneration"]
-    assert "haushalt-t-test/read" not in d["scopesToAdd"] and "hb_test_api" not in d["claimsToAddOrOverride"]
+    assert "housebook-t-test/read" not in d["scopesToAdd"] and "hb_test_api" not in d["claimsToAddOrOverride"]
 
 
 def test_claude_token_stays_untouched(monkeypatch):

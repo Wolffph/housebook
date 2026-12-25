@@ -11,12 +11,12 @@ Everyone signs in through the same login. The Cognito group decides:
 
 Every decision is in the function’s log (without name or email), so that refusals can be traced.
 - Group t-<name>: the general scopes and the Claude scope are removed; only the scopes of their own backend
-  (haushalt-t-<name>/read, /write) are added. The claim hb_api tells the app which API to call.
+  (housebook-t-<name>/read, /write) are added. The claim hb_api tells the app which API to call.
 - No group or several: all data scopes are removed. The token then opens nothing (better locked than open).
 
 The API of each backend checks the scopes, the Lambda behind it also checks the person (ledger.access).
 
-Group names (haupt, t-<name>) and scopes (haushalt…) keep their names because renaming would replace live resources.
+Group names (haupt, t-<name>) keep their German names because renaming would replace live resources.
 """
 
 import json
@@ -27,7 +27,7 @@ NAME = re.compile(r"^[a-z][a-z0-9]{1,15}$")
 
 
 def tenant_scopes(name: str) -> list[str]:
-    return [f"haushalt-t-{name}/read", f"haushalt-t-{name}/write"]
+    return [f"housebook-t-{name}/read", f"housebook-t-{name}/write"]
 
 
 def decide(groups: list[str], tenants: dict, main_group: str, base_scopes: list[str]):
@@ -73,7 +73,7 @@ def handler(event, context):
     tenants = json.loads(os.environ.get("TENANTS") or "{}")
     base = os.environ.get("BASE_SCOPES", "").split()
     main = os.environ.get("MAIN_GROUP", "haupt")
-    app_scope = os.environ.get("APP_SCOPE", "haushalt/read")
+    app_scope = os.environ.get("APP_SCOPE", "housebook/read")
     # No app token and no other person: leave unchanged (Claude access of the main account)
     if app_scope not in scopes and not any(g.startswith("t-") for g in groups):
         log(event, groups, scopes, "unchanged")

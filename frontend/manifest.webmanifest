@@ -1,6 +1,6 @@
 {
-  "name": "Haushaltsbuch",
-  "short_name": "Haushalt",
+  "name": "Housebook",
+  "short_name": "Housebook",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

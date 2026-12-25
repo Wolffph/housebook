@@ -104,7 +104,7 @@ function welcomeStep() {
     `<div class="wz-hero">
         <div class="wz-logo"><img src="icons/icon.svg" width="96" height="96" alt=""></div>
         ${wizard.demo ? '<span class="wz-pill">Preview, nothing is saved</span>' : ''}
-        <h1 class="wz-title wz-center">Welcome to your Haushaltsbuch</h1>
+        <h1 class="wz-title wz-center">Welcome to your Housebook</h1>
         <p class="wz-lede wz-center">Set up in two minutes. Estimates are enough, you can change everything later.</p></div>
       <div class="wz-feats">
         <div class="wz-feat"><span class="wz-fi">${ico('plan', 20, 1.9)}</span><span><b>Plan ahead, don’t backfill</b><span>You set what comes in and goes out each month. The app shows how the month ends.</span></span></div>
@@ -188,7 +188,7 @@ function balanceStep() {
           <div class="wz-mrow"><span><i style="background:var(--ink3)"></i>Planned spending</span><b>− ${e0(sums.budgeted)}</b></div>
           <div class="wz-mrow last"><span><i style="background:var(--blue-h)"></i>Buffer</span><b class="${sums.rest < 0 ? 'neg' : ''}">${e0(sums.rest)}</b></div>
           <p class="wz-mnote">${sums.rest < 0 ? 'The plan exceeds your income. You can adjust it any time under Month.' : potCount ? `Plus ${potCount === 1 ? 'one pot' : `${potCount} pots`} as a memory aid.` : 'You can split the buffer into pots later.'}</p></div>`,
-    wizard.demo ? 'View preview' : 'Start Haushaltsbuch',
+    wizard.demo ? 'View preview' : 'Start Housebook',
     { skip: wizard.start ? '' : 'Continue without balance' },
   );
 }

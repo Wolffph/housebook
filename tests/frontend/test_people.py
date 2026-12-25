@@ -131,24 +131,24 @@ def test_the_test_person_uses_its_own_api(browser, site):
       const tok = c => ['x', enc(c), 'y'].join('.');
       const set = c => localStorage.setItem('hb.tokens',
         JSON.stringify({access_token: tok(c), expires_at: Date.now() + 1e6}));
-      const cfg = {appUrl: 'https://haushalt.example.de', apiUrl: 'https://api.haushalt.example.de',
-        authDomain: 'auth.haushalt.example.de'};
+      const cfg = {appUrl: 'https://housebook.example.de', apiUrl: 'https://api.housebook.example.de',
+        authDomain: 'auth.housebook.example.de'};
       const out = {};
-      set({hb_test: 'test', hb_test_api: 'https://api-test.haushalt.example.de'}); Auth.configure(cfg);
+      set({hb_test: 'test', hb_test_api: 'https://api-test.housebook.example.de'}); Auth.configure(cfg);
       out.notChosen = Auth.api();
       sessionStorage.setItem('hb.person', 'test'); out.chosen = Auth.api();
       set({hb_test: 'test', hb_test_api: 'https://evil.example.com'}); Auth.configure(cfg);
       try { Auth.api(); out.foreign = 'allowed'; } catch { out.foreign = 'blocked'; }
       set({}); Auth.configure(cfg); out.noClaim = Auth.api(); out.noClaimTest = Auth.usingTest();
-      set({hb_api: 'https://api-user2.haushalt.example.de'}); Auth.configure(cfg); out.person = Auth.api();
+      set({hb_api: 'https://api-user2.housebook.example.de'}); Auth.configure(cfg); out.person = Auth.api();
       sessionStorage.removeItem('hb.person'); localStorage.removeItem('hb.tokens');
       return out; }""")
     assert r == {
-        "notChosen": "https://api.haushalt.example.de",
-        "chosen": "https://api-test.haushalt.example.de",
+        "notChosen": "https://api.housebook.example.de",
+        "chosen": "https://api-test.housebook.example.de",
         "foreign": "blocked",
-        "noClaim": "https://api.haushalt.example.de",
+        "noClaim": "https://api.housebook.example.de",
         "noClaimTest": False,
-        "person": "https://api-user2.haushalt.example.de",
+        "person": "https://api-user2.housebook.example.de",
     }
     a.page.context.close()

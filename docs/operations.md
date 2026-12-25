@@ -63,15 +63,15 @@ A failed backup or copy sends a mail. Both layers are in the same AWS account, s
 Restoring always creates a new table; a script then copies the items back:
 
 ```bash
-aws dynamodb restore-table-to-point-in-time --source-table-name haushaltsbuch \
-  --target-table-name haushaltsbuch-restore --restore-date-time 2026-11-01T12:00:00Z
-aws dynamodb wait table-exists --table-name haushaltsbuch-restore
-python3 scripts/restore_copy.py --from haushaltsbuch-restore --to haushaltsbuch --replace
-aws dynamodb delete-table --table-name haushaltsbuch-restore
+aws dynamodb restore-table-to-point-in-time --source-table-name housebook \
+  --target-table-name housebook-restore --restore-date-time 2026-11-01T12:00:00Z
+aws dynamodb wait table-exists --table-name housebook-restore
+python3 scripts/restore_copy.py --from housebook-restore --to housebook --replace
+aws dynamodb delete-table --table-name housebook-restore
 ```
 
 For a monthly backup, start with `aws backup start-restore-job` and the role from
-`terraform -chdir=infra/prod output -raw backup_restore_role_arn`; the copies in Ireland are in the vault `haushaltsbuch-kopie`.
+`terraform -chdir=infra/prod output -raw backup_restore_role_arn`; the copies in Ireland are in the vault `housebook-kopie`.
 
 ## Costs
 

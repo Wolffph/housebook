@@ -39,7 +39,7 @@ def origin():
 
 
 def scope_read():
-    return os.environ.get("SCOPE_READ", "haushalt/read")
+    return os.environ.get("SCOPE_READ", "housebook/read")
 
 
 def protected_resource_metadata():
@@ -86,7 +86,7 @@ def handle(msg, sub, cache):
             {
                 "protocolVersion": asked if asked in SUPPORTED else SUPPORTED[0],
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "haushaltsbuch", "version": "1.0.0"},
+                "serverInfo": {"name": "housebook", "version": "1.0.0"},
                 "instructions": INSTRUCTIONS,
             },
         )

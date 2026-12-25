@@ -18,7 +18,7 @@ import pytest
 from conftest import EXPOSE_MODULES, MODULES, NOW, PHONE, ROOT
 from playwright.sync_api import Error
 
-API, AUTH = "https://api.haushalt.test", "https://auth.haushalt.test"
+API, AUTH = "https://api.housebook.test", "https://auth.housebook.test"
 VERSION = re.search(r"const VERSION = '([^']+)'", (ROOT / "frontend/js/core/version.js").read_text()).group(1)
 CORS = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*", "Access-Control-Allow-Methods": "*"}
 
@@ -409,7 +409,7 @@ def test_without_configuration_there_is_no_developer_text(browser, site):
     c = browser.new_context(locale="en-GB", service_workers="block", **PHONE)
 
     def serve(route):
-        name = route.request.url.split("haushalt.test/")[1].split("?")[0] or "index.html"
+        name = route.request.url.split("housebook.test/")[1].split("?")[0] or "index.html"
         if name not in files or name == "demo.json":
             return route.abort("internetdisconnected")
         kind = {"html": "text/html", "js": "text/javascript", "css": "text/css"}.get(
@@ -417,9 +417,9 @@ def test_without_configuration_there_is_no_developer_text(browser, site):
         )
         route.fulfill(content_type=kind, body=files[name].read_bytes())
 
-    c.route("https://app.haushalt.test/**", serve)
+    c.route("https://app.housebook.test/**", serve)
     p = c.new_page()
-    for url in ("https://app.haushalt.test/", "https://app.haushalt.test/?demo"):
+    for url in ("https://app.housebook.test/", "https://app.housebook.test/?demo"):
         p.goto(url)
         p.wait_for_function("() => !document.querySelector('#lock p').textContent.startsWith('Loading')", timeout=5000)
         assert "config.json" not in p.locator("#lock").inner_text()
@@ -715,7 +715,7 @@ def test_one_refresh_for_all_and_timeouts(live):
 
 # ---------- Signing out, another person ----------
 
-STORED_KEYS = """async () => { const db = await new Promise(ok => { const r = indexedDB.open('haushaltsbuch');
+STORED_KEYS = """async () => { const db = await new Promise(ok => { const r = indexedDB.open('housebook');
         r.onsuccess = () => ok(r.result); });
     if (!db.objectStoreNames.contains('kv')) return [];
     return new Promise(ok => { const r = db.transaction('kv').objectStore('kv').getAllKeys();
@@ -839,7 +839,7 @@ def add_saving_instalment(s):
     }
 
 
-REPLACE_SNAPSHOT = """older => new Promise(ok => { const r = indexedDB.open('haushaltsbuch'); r.onsuccess = () => {
+REPLACE_SNAPSHOT = """older => new Promise(ok => { const r = indexedDB.open('housebook'); r.onsuccess = () => {
     const t = r.result.transaction('kv', 'readwrite'), s = t.objectStore('kv');
     const k = s.getAllKeys();
     k.onsuccess = () => s.put({data: older, at: Date.now()}, k.result.find(x => x.startsWith('stand:')));
