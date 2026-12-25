@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (never committed)
+zone_name   = "example.com"
+owner_email = "you@example.com"
+
+# optional
+# app_subdomain      = "haushalt"
+# monthly_budget_usd = 10
+# bank_sync_enabled  = true   # false turns the bank sync off
+# bedrock_model_id   = "qwen.qwen3-235b-a22b-2507-v1:0"
+# create_github_oidc_provider = false   # only if the account already has it
+
+# Additional people with their own backend (see docs/operations.md)
+# people = { user2 = "second@example.com" }

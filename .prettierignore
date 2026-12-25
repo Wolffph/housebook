@@ -1,0 +1,7 @@
+build/
+frontend/fonts/
+frontend/demo.json
+frontend/changelog.md
+infra/
+package-lock.json
+.claude/worktrees/

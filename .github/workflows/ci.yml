@@ -1,0 +1,62 @@
+# Every pull request: tests and lint, then the Terraform plan as a comment.
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+    # Documentation-only changes deploy nothing
+    paths-ignore: ['**.md', 'docs/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  plan:
+    name: Terraform plan
+    needs: [test]
+    # Runs only once make ci-setup has stored the roles, and never for forks: they get no access to AWS
+    if: vars.AWS_PLAN_ROLE_ARN != '' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    env:
+      # owner@id/repo@id, the form of the OIDC claim sub
+      TF_VAR_github_repo: ${{ github.repository_owner }}@${{ github.repository_owner_id }}/${{ github.event.repository.name }}@${{ github.repository_id }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '<2.0.0'
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          role-session-name: plan-pr-${{ github.event.pull_request.number }}
+          aws-region: eu-central-1
+          mask-aws-account-id: true
+      - name: Prepare
+        env:
+          TFVARS: ${{ secrets.TFVARS }}
+          BACKEND_HCL: ${{ secrets.BACKEND_HCL }}
+        run: .github/scripts/tf_prepare.sh
+      - name: Plan
+        # -lock=false: the plan role writes nothing, not even a lock file
+        run: .github/scripts/tf_plan.sh false
+      - name: Comment
+        if: always() && hashFiles('plan.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --edit-last --body-file plan.md || gh pr comment "$PR" --body-file plan.md

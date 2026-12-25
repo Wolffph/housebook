@@ -1,0 +1,5 @@
+boto3==1.45.7
+moto[dynamodb,secretsmanager,ssm]==5.2.7
+PyJWT[crypto]==2.10.1
+pytest==9.1.1
+ruff==0.16.9

@@ -1,0 +1,74 @@
+# Merging into main is the approval: tests, plan with delete protection, then deploy.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    # Documentation-only changes deploy nothing
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  deploy:
+    name: Deploy to AWS
+    needs: [test]
+    if: vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      # owner@id/repo@id, the form of the OIDC claim sub
+      TF_VAR_github_repo: ${{ github.repository_owner }}@${{ github.repository_owner_id }}/${{ github.event.repository.name }}@${{ github.repository_id }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '<2.0.0'
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: deploy-${{ github.run_id }}
+          aws-region: eu-central-1
+          mask-aws-account-id: true
+      - name: Prepare
+        env:
+          TFVARS: ${{ secrets.TFVARS }}
+          BACKEND_HCL: ${{ secrets.BACKEND_HCL }}
+        run: .github/scripts/tf_prepare.sh
+      - name: Plan with delete protection
+        env:
+          TF_VAR_commit_sha: ${{ github.sha }}
+        run: .github/scripts/tf_plan.sh true
+      - name: Summary
+        if: always() && hashFiles('plan.md') != ''
+        run: cat plan.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Apply
+        run: terraform -chdir=infra/prod apply -input=false -no-color tfplan
+      - name: Smoke test of the main stack
+        # Without a token the API must refuse, and the app must be served
+        run: |
+          api="$(terraform -chdir=infra/prod output -raw api_url)"
+          app="$(terraform -chdir=infra/prod output -raw app_url)"
+          code="$(curl -s -o /dev/null -w '%{http_code}' "$api/state" || true)"
+          [ "$code" = "401" ] || { echo "::error::API answers $code instead of 401 without a token"; exit 1; }
+          curl -sf "$app/index.html" > /dev/null || { echo "::error::App not reachable"; exit 1; }
+      - name: Backends of additional people
+        env:
+          TF_VAR_commit_sha: ${{ github.sha }}
+        run: .github/scripts/tf_people.sh

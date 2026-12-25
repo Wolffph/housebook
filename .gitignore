@@ -1,0 +1,29 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+infra/prod/backend.hcl
+infra/prod/terraform.tfvars
+plan*.md
+.terraform.lock.hcl.bak
+
+# Build
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# Personal data stays local
+*.xlsx
+frontend/demo.json
+frontend/changelog.md
+import/
+.env
+enablebanking-secret.json
+*.pem
+
+# Work trees of parallel Claude agents
+.claude/worktrees/

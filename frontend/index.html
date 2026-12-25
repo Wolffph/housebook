@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1020" media="(prefers-color-scheme: dark)" />
+    <title>Haushaltsbuch</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+    <link rel="icon" href="icons/icon-small.svg" type="image/svg+xml" />
+    <meta name="apple-mobile-web-app-title" content="Haushaltsbuch" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="lock" id="lock" role="dialog" aria-label="Sign in">
+      <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>Haushaltsbuch</h1>
+      <p>Loading …</p>
+      <small id="lockinfo"></small>
+      <button class="btn primary" id="unlock" disabled>
+        <i data-ico="face" data-s="22"></i>
+        <span>One moment</span>
+      </button>
+    </div>
+
+    <div class="app">
+      <div class="network-note" id="network" role="status" hidden></div>
+      <main id="view" tabindex="-1"></main>
+    </div>
+
+    <div class="tabbar-fade" aria-hidden="true"></div>
+    <nav class="tabbar" aria-label="Sections">
+      <div class="capsule">
+        <a class="tab" href="#account" data-tab="account"><span data-ico="n_account"></span>Account</a>
+        <a class="tab" href="#month" data-tab="month"><span data-ico="n_month"></span>Month</a>
+        <a class="tab" href="#wealth" data-tab="wealth"><span data-ico="n_wealth"></span>Wealth</a>
+      </div>
+      <button class="ask-button" data-act="canAfford">Can I?</button>
+    </nav>
+
+    <div class="backdrop" id="backdrop"></div>
+    <section
+      class="sheet"
+      id="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheet-title"
+      aria-hidden="true"
+    ></section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

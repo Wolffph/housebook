@@ -1,0 +1,16 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+extend-exclude = ["build", "node_modules", ".claude/worktrees"]
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "RUF", "SIM", "UP", "W"]
+ignore = [
+  "RUF001", # typographic quotes and minus signs are intended
+  "RUF002",
+  "RUF003",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "tests"]
+addopts = "-q"

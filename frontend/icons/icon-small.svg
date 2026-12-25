@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- Für Browser-Tabs bis 24 Pixel: größer, weitere Lücke, tiefere Kerbe. -->
+<rect width="1024" height="1024" fill="#b2c5ff"/><path fill="#1d2145" d="M204 136A8 8 0 0 1 212 128H404A8 8 0 0 1 412 136V342.2A291.2 291.2 0 0 1 805.69 584.59A8 8 0 0 1 797.73 593.4H627.71A8 8 0 0 1 619.73 585.97A104 104 0 0 0 412 593.4L412 864.32A6.4 6.4 0 0 1 400.68 868.42L311.69 761.62A4.8 4.8 0 0 0 304.31 761.62L215.32 868.42A6.4 6.4 0 0 1 204 864.32z"/><circle cx="713.6" cy="772.8" r="109.2" fill="#ffffff"/></svg>

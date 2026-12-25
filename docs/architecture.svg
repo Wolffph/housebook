@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 880" width="1240" height="880" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Haushaltsbuch: shared sign-in and address, one backend per person</title>
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#61678a"/></marker>
+<style>
+  .title{font-size:15px;font-weight:600;fill:#1d2145;text-anchor:middle}
+  .sub{font-size:12.5px;fill:#61678a;text-anchor:middle}
+  .note{font-size:12px;fill:#61678a;font-style:italic}
+  .label{font-size:11px;font-weight:600;fill:#61678a;letter-spacing:1px}
+  .region{font-size:14px;font-weight:700;fill:#4057c2}
+  .arrow{stroke:#61678a;stroke-width:1.6;fill:none}
+</style>
+</defs>
+<rect width="1240" height="880" rx="18" fill="#ffffff"/>
+<rect x="50" y="40" width="380" height="76" rx="12" fill="#ffffff" stroke="#8b90af" stroke-width="1.5"/>
+<text x="240" y="67" class="title">iPhone · PWA</text>
+<text x="240" y="85" class="sub">same address for everyone, Face ID</text>
+<text x="240" y="101" class="sub">last snapshot even offline</text>
+<rect x="450" y="40" width="180" height="76" rx="12" fill="#ffffff" stroke="#8b90af" stroke-width="1.5"/>
+<text x="540" y="75" class="title">Claude</text>
+<text x="540" y="93" class="sub">connector, reads only</text>
+<rect x="946" y="40" width="264" height="76" rx="12" fill="#ffffff" stroke="#8b90af" stroke-width="1.5"/>
+<text x="1078" y="75" class="title">GitHub</text>
+<text x="1078" y="93" class="sub">merge into main</text>
+<rect x="30" y="146" width="886" height="684" rx="18" fill="none" stroke="#6c89ef" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="896" y="172" class="region" text-anchor="end">AWS · eu-central-1</text>
+<text x="50" y="200" class="label">SHARED</text>
+<rect x="50" y="210" width="230" height="80" rx="12" fill="#e1e9fe" stroke="#6c89ef" stroke-width="1.5"/>
+<text x="165" y="239" class="title">CloudFront + S3</text>
+<text x="165" y="257" class="sub">static app files</text>
+<text x="165" y="273" class="sub">strict CSP, HSTS</text>
+<rect x="300" y="210" width="230" height="80" rx="12" fill="#e1e9fe" stroke="#6c89ef" stroke-width="1.5"/>
+<text x="415" y="239" class="title">Cognito</text>
+<text x="415" y="257" class="sub">one user pool</text>
+<text x="415" y="273" class="sub">group decides the backend</text>
+<rect x="550" y="210" width="346" height="80" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="723" y="239" class="title">Login trigger (Lambda)</text>
+<text x="723" y="257" class="sub">token opens only the own backend</text>
+<text x="723" y="273" class="sub">test person only for the main account</text>
+<line x1="165" y1="116" x2="165" y2="208" class="arrow" marker-end="url(#head)"/>
+<line x1="360" y1="116" x2="360" y2="208" class="arrow" marker-end="url(#head)"/>
+<line x1="490" y1="116" x2="490" y2="208" class="arrow" marker-end="url(#head)"/>
+<line x1="530" y1="250" x2="548" y2="250" class="arrow" marker-end="url(#head)"/>
+<text x="50" y="330" class="label">ONE BACKEND PER PERSON</text>
+<rect x="50" y="340" width="413" height="350" rx="18" fill="#fafaff" stroke="#b1bddf" stroke-width="1.4"/>
+<text x="256.5" y="366" class="title">Main account</text>
+<text x="256.5" y="384" class="sub">infra/prod</text>
+<rect x="70" y="398" width="373" height="56" rx="12" fill="#e1e9fe" stroke="#6c89ef" stroke-width="1.5"/>
+<text x="256.5" y="423" class="title">API Gateway</text>
+<text x="256.5" y="441" class="sub">only tokens with this backend’s scope</text>
+<rect x="70" y="472" width="86" height="66" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="113" y="502" class="title">App API</text>
+<text x="113" y="520" class="sub">reads, writes</text>
+<line x1="112.875" y1="454" x2="112.875" y2="470" class="arrow" marker-end="url(#head)"/>
+<rect x="166" y="472" width="86" height="66" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="209" y="502" class="title">Insights</text>
+<text x="209" y="520" class="sub">AI, reads</text>
+<line x1="208.875" y1="454" x2="208.875" y2="470" class="arrow" marker-end="url(#head)"/>
+<rect x="262" y="472" width="86" height="66" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="305" y="502" class="title">Bank</text>
+<text x="305" y="520" class="sub">sync, alerts</text>
+<line x1="304.875" y1="454" x2="304.875" y2="470" class="arrow" marker-end="url(#head)"/>
+<rect x="357" y="472" width="86" height="66" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="400" y="502" class="title">MCP</text>
+<text x="400" y="520" class="sub">reads</text>
+<line x1="399.875" y1="454" x2="399.875" y2="470" class="arrow" marker-end="url(#head)"/>
+<line x1="256" y1="538" x2="256" y2="556" class="arrow" marker-end="url(#head)"/>
+<rect x="70" y="558" width="373" height="60" rx="12" fill="#d8f6e9" stroke="#4fb592" stroke-width="1.5"/>
+<text x="256.5" y="585" class="title">DynamoDB + KMS</text>
+<text x="256.5" y="603" class="sub">own key, 35 days of recovery</text>
+<rect x="70" y="630" width="373" height="48" rx="12" fill="#f0eafe" stroke="#a78be0" stroke-width="1.5"/>
+<text x="256.5" y="651" class="title">AWS Backup</text>
+<text x="256.5" y="669" class="sub">monthly, copy in Ireland</text>
+<rect x="483" y="340" width="413" height="350" rx="18" fill="#fafaff" stroke="#b1bddf" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="689.5" y="366" class="title">Additional person</text>
+<text x="689.5" y="384" class="sub">infra/person, own Terraform state</text>
+<rect x="503" y="398" width="373" height="56" rx="12" fill="#e1e9fe" stroke="#6c89ef" stroke-width="1.5"/>
+<text x="689.5" y="423" class="title">API Gateway</text>
+<text x="689.5" y="441" class="sub">only tokens with this backend’s scope</text>
+<rect x="503" y="472" width="118" height="66" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="562" y="502" class="title">App API</text>
+<text x="562" y="520" class="sub">reads, writes</text>
+<line x1="561.833" y1="454" x2="561.833" y2="470" class="arrow" marker-end="url(#head)"/>
+<rect x="631" y="472" width="118" height="66" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="690" y="502" class="title">Insights</text>
+<text x="690" y="520" class="sub">AI, reads</text>
+<line x1="689.833" y1="454" x2="689.833" y2="470" class="arrow" marker-end="url(#head)"/>
+<rect x="758" y="472" width="118" height="66" rx="12" fill="#fee9db" stroke="#e39a63" stroke-width="1.5"/>
+<text x="817" y="502" class="title">Bank</text>
+<text x="817" y="520" class="sub">sync, alerts</text>
+<line x1="816.833" y1="454" x2="816.833" y2="470" class="arrow" marker-end="url(#head)"/>
+<line x1="689" y1="538" x2="689" y2="556" class="arrow" marker-end="url(#head)"/>
+<rect x="503" y="558" width="373" height="60" rx="12" fill="#d8f6e9" stroke="#4fb592" stroke-width="1.5"/>
+<text x="689.5" y="585" class="title">DynamoDB + KMS</text>
+<text x="689.5" y="603" class="sub">only this backend can decrypt</text>
+<rect x="503" y="630" width="373" height="48" rx="12" fill="#f0eafe" stroke="#a78be0" stroke-width="1.5"/>
+<text x="689.5" y="651" class="title">AWS Backup</text>
+<text x="689.5" y="669" class="sub">own key, copy in Ireland</text>
+<line x1="380" y1="290" x2="256" y2="338" class="arrow" marker-end="url(#head)"/>
+<line x1="450" y1="290" x2="689" y2="338" class="arrow" marker-end="url(#head)"/>
+<text x="700" y="318" class="note">token with this backend’s scope</text>
+<text x="50" y="720" class="label">OPERATIONS</text>
+<rect x="50" y="730" width="200" height="80" rx="12" fill="#fee7eb" stroke="#e98da2" stroke-width="1.5"/>
+<text x="150" y="759" class="title">Bedrock</text>
+<text x="150" y="777" class="sub">AI models in Frankfurt</text>
+<text x="150" y="793" class="sub">no training on data</text>
+<rect x="270" y="730" width="200" height="80" rx="12" fill="#f0eafe" stroke="#a78be0" stroke-width="1.5"/>
+<text x="370" y="759" class="title">Alerts</text>
+<text x="370" y="777" class="sub">backup errors,</text>
+<text x="370" y="793" class="sub">budget from 80 %</text>
+<rect x="490" y="730" width="190" height="80" rx="12" fill="#f0eafe" stroke="#a78be0" stroke-width="1.5"/>
+<text x="585" y="767" class="title">CloudWatch Logs</text>
+<text x="585" y="785" class="sub">30 days</text>
+<rect x="700" y="730" width="196" height="80" rx="12" fill="#f0eafe" stroke="#a78be0" stroke-width="1.5"/>
+<text x="798" y="767" class="title">Route 53 + ACM</text>
+<text x="798" y="785" class="sub">domain, certificates</text>
+<rect x="946" y="210" width="264" height="80" rx="12" fill="#ffffff" stroke="#8b90af" stroke-width="1.5"/>
+<text x="1078" y="239" class="title">GitHub Actions</text>
+<text x="1078" y="257" class="sub">test, plan, deploy, smoke test,</text>
+<text x="1078" y="273" class="sub">then every person’s backend</text>
+<line x1="1078" y1="116" x2="1078" y2="208" class="arrow" marker-end="url(#head)"/>
+<line x1="946" y1="250" x2="918" y2="250" class="arrow" marker-end="url(#head)"/>
+<text x="1078" y="312" class="note" text-anchor="middle">OIDC, delete protection per stack</text>
+<rect x="946" y="466" width="264" height="72" rx="12" fill="#ffffff" stroke="#8b90af" stroke-width="1.5"/>
+<text x="1078" y="491" class="title">Enable Banking</text>
+<text x="1078" y="509" class="sub">PSD2, read only</text>
+<text x="1078" y="525" class="sub">own application per person</text>
+<line x1="896" y1="502" x2="944" y2="502" class="arrow" marker-end="url(#head)"/>
+<rect x="946" y="558" width="264" height="72" rx="12" fill="#ffffff" stroke="#8b90af" stroke-width="1.5"/>
+<text x="1078" y="583" class="title">Web Push</text>
+<text x="1078" y="601" class="sub">Apple, Google</text>
+<text x="1078" y="617" class="sub">no amounts, no merchants</text>
+<line x1="896" y1="594" x2="944" y2="594" class="arrow" marker-end="url(#head)"/>
+<text x="1210" y="856" class="note" text-anchor="end">Every part in AWS is created by Terraform.</text>
+</svg>

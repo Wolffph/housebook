@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- Ein h, dessen Strich ein Lesezeichen ist. Einheit 44: Strich 4 breit, 15 hoch, Kerbe 2 tief; Bogen außen 5,75, innen 2,25; Punkt 4, Lücke 1. -->
+<rect width="1024" height="1024" fill="#b2c5ff"/><path fill="#1d2145" d="M260 200A18 18 0 0 1 278 182H418A18 18 0 0 1 436 200V378.17A253 253 0 0 1 787.89 603.46A18 18 0 0 1 769.9 622H652A18 18 0 0 1 634 604V600A99 99 0 0 0 436 600L436 807.24A14.4 14.4 0 0 1 411.42 817.42L355.64 761.64A10.8 10.8 0 0 0 340.36 761.64L284.58 817.42A14.4 14.4 0 0 1 260 807.24z"/><circle cx="711" cy="754" r="88" fill="#ffffff"/></svg>

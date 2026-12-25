@@ -1,0 +1,38 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "ask": ["Bash(make apply*)", "Bash(make person-apply*)", "Bash(terraform apply*)", "Bash(terraform * apply*)"],
+    "deny": [
+      "Edit(**/*.xlsx)",
+      "Edit(**/*.pem)",
+      "Edit(**/.env)",
+      "Edit(/frontend/demo.json)",
+      "Edit(/infra/prod/terraform.tfvars)",
+      "Edit(/infra/prod/backend.hcl)",
+      "Edit(**/enablebanking-secret.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-commit.sh",
+            "timeout": 600
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-push.sh",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
